@@ -1,795 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Praveen Kumar N | HR Generalist & Analyst</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            /* --- THEME: EXECUTIVE BLUE & TECH --- */
-            --bg-body: #f8fafc;          /* Clean Light Background */
-            --primary: #0b2341;          /* Deep Navy (Authority) */
-            --highlight: #2563eb;        /* Bright Blue (Trust/Action) */
-            
-            --accent-purple: #7c3aed;    /* Analytics/Tech */
-            --accent-yellow: #f59e0b;    /* Highlights */
-            --accent-green: #10b981;     /* Compliance */
-            --accent-orange: #f97316;    /* Recruitment */
-            
-            --text-main: #1e293b;
-            --text-light: #64748b;
-            --white: #ffffff;
-            
-            --border: #e2e8f0;
-            --shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; color: var(--primary); }
-
-        /* --- HEADER (TOP NAVIGATION) --- */
-        header {
-            position: fixed; top: 0; left: 0; width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px); z-index: 1000;
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 5%;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-
-        .logo {
-            display: flex; align-items: center; gap: 12px;
-            font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.4rem;
-            color: var(--primary); text-decoration: none;
-        }
-        .logo-img {
-            width: 42px; height: 42px; border-radius: 50%;
-            object-fit: cover; border: 2px solid var(--highlight);
-        }
-
-        /* Desktop Menu */
-        .nav-links {
-            display: flex; gap: 2rem; list-style: none;
-            background: white; padding: 0.6rem 2rem;
-            border-radius: 50px; border: 1px solid var(--border);
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-        }
-        .nav-links a {
-            text-decoration: none; color: var(--text-light);
-            font-weight: 500; font-size: 0.95rem; transition: var(--transition);
-        }
-        .nav-links a:hover { color: var(--highlight); }
-
-        .cta-btn {
-            background: var(--primary); color: white;
-            padding: 0.7rem 1.8rem; border-radius: 50px;
-            text-decoration: none; font-weight: 600; transition: var(--transition);
-        }
-        .cta-btn:hover { background: var(--highlight); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(37,99,235,0.3); }
-        
-        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary); }
-
-        /* --- MAIN LAYOUT --- */
-        main { padding: 9rem 5% 4rem 5%; max-width: 1400px; margin: 0 auto; }
-        section { margin-bottom: 8rem; scroll-margin-top: 120px; }
-        
-        .section-header { text-align: center; margin-bottom: 4rem; }
-        .section-header h2 { font-size: 2.8rem; margin-bottom: 0.8rem; font-weight: 700; }
-        .section-header p { color: var(--text-light); font-size: 1.15rem; }
-        .section-header span { 
-            color: var(--highlight); font-weight: 700; 
-            text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.9rem; 
-            display: block; margin-bottom: 0.5rem;
-        }
-
-        /* --- HERO SECTION --- */
-        .hero-section {
-            display: grid; grid-template-columns: 1.1fr 0.9fr; 
-            align-items: center; gap: 4rem; margin-bottom: 6rem;
-        }
-        
-        .hero-text .badge {
-            background: #dbeafe; color: var(--highlight);
-            padding: 8px 16px; border-radius: 30px;
-            font-weight: 600; font-size: 0.9rem;
-            display: inline-block; margin-bottom: 1.5rem;
-        }
-
-        .hero-text h1 { font-size: 3.8rem; line-height: 1.15; margin-bottom: 1.5rem; font-weight: 800; }
-        .hero-text h1 span { 
-            background: linear-gradient(90deg, var(--primary) 0%, var(--highlight) 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        
-        .hero-text p { font-size: 1.2rem; color: var(--text-light); margin-bottom: 2.5rem; max-width: 90%; line-height: 1.7; }
-        
-        .hero-img-container { position: relative; display: flex; justify-content: center; }
-        .hero-img {
-            width: 100%; max-width: 420px; aspect-ratio: 1/1;
-            object-fit: cover; border-radius: 2rem;
-            box-shadow: 25px 25px 0px var(--highlight); /* The Blue Frame Effect */
-            border: 1px solid var(--border); background: white; padding: 12px;
-        }
-
-        /* Buttons */
-        .btn-group { display: flex; gap: 1rem; }
-        .btn { padding: 1rem 2.2rem; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: var(--transition); border: none; cursor: pointer; font-size: 1rem;}
-        .btn-primary { background: var(--highlight); color: white; box-shadow: 0 5px 15px rgba(37,99,235,0.25); }
-        .btn-primary:hover { transform: translateY(-3px); background: #1d4ed8; }
-        .btn-outline { background: transparent; border: 2px solid var(--border); color: var(--primary); }
-        .btn-outline:hover { border-color: var(--primary); background: white; }
-
-        /* --- MILESTONES (Grid of 4) --- */
-        .milestones-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
-            gap: 1.5rem; margin-bottom: 8rem; 
-        }
-        .milestone-card { 
-            padding: 2.5rem 1.5rem; border-radius: 16px; color: white; 
-            text-align: center; transition: transform 0.3s ease;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        .milestone-card:hover { transform: translateY(-5px); }
-        .m-number { font-size: 2.5rem; font-weight: 800; display: block; font-family: 'Outfit'; margin-bottom: 5px; }
-        .m-label { text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; opacity: 0.95; font-weight: 600; }
-        
-        /* Gradients */
-        .bg-orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
-        .bg-red { background: linear-gradient(135deg, #f97316, #ea580c); }
-        .bg-purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
-        .bg-green { background: linear-gradient(135deg, #10b981, #059669); }
-
-        /* --- ABOUT & STRENGTHS SECTION --- */
-        .about-section {
-            display: grid; grid-template-columns: 1.1fr 0.9fr;
-            gap: 4rem; margin-bottom: 8rem; align-items: flex-start;
-        }
-        
-        .about-left h4 {
-            color: var(--highlight); font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px;
-            font-size: 0.9rem; margin-bottom: 1rem; font-family: 'Outfit', sans-serif;
-        }
-        
-        .about-left h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 1.5rem; color: var(--primary); font-weight: 700; }
-        .about-left p { color: var(--text-light); margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.7; }
-        .about-deco { height: 4px; width: 60px; background: var(--highlight); border-radius: 2px; margin-top: 1.5rem; }
-
-        .strengths-card {
-            background: white; padding: 3rem; border-radius: 20px;
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08); border: 1px solid var(--border);
-        }
-        .strengths-card h3 { font-size: 1.8rem; margin-bottom: 2rem; color: var(--primary); font-weight: 700; }
-        
-        .s-item { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
-        .s-item:last-child { margin-bottom: 0; }
-        
-        .s-icon {
-            width: 55px; height: 55px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.3rem; flex-shrink: 0;
-        }
-        .si-green { background: #dcfce7; color: #16a34a; }
-        .si-blue { background: #dbeafe; color: #2563eb; }
-        .si-purple { background: #f3e8ff; color: #9333ea; }
-        .si-yellow { background: #fef9c3; color: #ca8a04; }
-        
-        .s-text h4 { font-size: 1.1rem; margin-bottom: 0.3rem; color: var(--text-main); font-weight: 700; }
-        .s-text p { font-size: 0.95rem; color: var(--text-light); line-height: 1.5; }
-
-        /* --- EXPERIENCE TIMELINE (Enhanced) --- */
-        .journey-grid { display: flex; flex-direction: column; gap: 2rem; max-width: 900px; margin: 0 auto; }
-        
-        .journey-card {
-            background: white; border-radius: 16px; padding: 2.5rem;
-            border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
-            transition: var(--transition);
-        }
-        .journey-card:hover { border-color: var(--highlight); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08); transform: translateY(-3px); }
-
-        .j-header {
-            display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
-        }
-        .j-company-info { display: flex; gap: 1.2rem; align-items: center; }
-        
-        /* Logo Placeholders */
-        .j-logo {
-            width: 55px; height: 55px; border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem; font-weight: 800; color: white;
-            flex-shrink: 0;
-        }
-        .logo-h { background: linear-gradient(135deg, #ef4444, #b91c1c); }
-        .logo-p { background: linear-gradient(135deg, #f59e0b, #d97706); }
-        .logo-al { background: linear-gradient(135deg, #14b8a6, #0d9488); } 
-        .logo-a { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
-
-        .j-titles h3 { font-size: 1.3rem; margin-bottom: 2px; }
-        .j-titles span { color: var(--highlight); font-weight: 600; font-size: 0.95rem; }
-        .j-date-badge {
-            background: #f1f5f9; color: var(--text-main); font-weight: 600;
-            padding: 6px 14px; border-radius: 30px; font-size: 0.85rem; border: 1px solid var(--border);
-        }
-
-        /* Checkmark List */
-        .check-list { list-style: none; display: grid; gap: 0.8rem; }
-        .check-list li { position: relative; padding-left: 2rem; color: var(--text-light); font-size: 1rem; line-height: 1.6; }
-        .check-list li::before {
-            content: "\f00c"; font-family: "Font Awesome 5 Free"; font-weight: 900;
-            position: absolute; left: 0; top: 4px;
-            color: var(--highlight); background: #eff6ff;
-            width: 20px; height: 20px; border-radius: 50%; font-size: 0.7rem;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .check-list strong { color: var(--primary); font-weight: 600; }
-
-        /* --- SKILLS (Checkmark Cards) --- */
-        .skills-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
-        
-        .skill-box { 
-            background: white; padding: 2.5rem; border-radius: 20px; 
-            border: 1px solid var(--border); transition: var(--transition); 
-        }
-        .skill-box:hover { border-color: var(--highlight); box-shadow: var(--shadow); transform: translateY(-5px); }
-        
-        .sb-header { margin-bottom: 1.5rem; }
-        .sb-icon { 
-            width: 55px; height: 55px; background: #eff6ff; color: var(--highlight); 
-            border-radius: 14px; display: flex; align-items: center; justify-content: center; 
-            font-size: 1.6rem; margin-bottom: 1rem;
-        }
-        .sb-header h3 { font-size: 1.3rem; margin: 0; }
-
-        .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
-        .skill-list li { 
-            display: flex; align-items: center; gap: 12px;
-            color: var(--text-main); font-size: 1rem; font-weight: 500;
-        }
-        .skill-list li i { color: var(--highlight); font-size: 1.1rem; flex-shrink: 0; }
-
-        /* --- PROJECTS --- */
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; }
-        .project-card {
-            background: white; border-radius: 20px; overflow: hidden;
-            border: 1px solid var(--border); transition: var(--transition);
-            display: flex; flex-direction: column;
-        }
-        .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-        .p-content { padding: 2.5rem; flex: 1; display: flex; flex-direction: column; }
-        .p-tag {
-            background: #ede9fe; color: var(--accent-purple); font-weight: 600;
-            font-size: 0.8rem; padding: 6px 12px; border-radius: 8px;
-            display: inline-block; width: fit-content; margin-bottom: 1rem;
-        }
-        .p-title { font-size: 1.4rem; margin-bottom: 0.5rem; line-height: 1.3; }
-        .p-company { color: var(--text-light); font-size: 0.95rem; margin-bottom: 1.5rem; display: block; }
-        .p-desc { color: var(--text-light); font-size: 1rem; margin-bottom: 2rem; flex: 1; }
-        .p-footer {
-            border-top: 1px solid var(--border); padding-top: 1.5rem;
-            display: flex; align-items: center; gap: 10px; color: var(--primary); font-weight: 600;
-        }
-
-        /* --- EDUCATION --- */
-        .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-        .edu-card {
-            background: white; padding: 2.5rem; border-radius: 16px;
-            border: 1px solid var(--border); text-align: center;
-            transition: var(--transition);
-        }
-        .edu-card:hover { border-color: var(--accent-yellow); box-shadow: var(--shadow); }
-        .edu-icon {
-            width: 70px; height: 70px; margin: 0 auto 1.5rem auto;
-            background: #fffbeb; color: var(--accent-yellow);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 1.8rem;
-        }
-        .edu-degree { font-size: 1.3rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
-        .edu-uni { color: var(--text-main); font-weight: 500; margin-bottom: 0.5rem; display: block; }
-        .edu-year { 
-            display: inline-block; background: var(--bg-body); 
-            padding: 4px 12px; border-radius: 20px; font-size: 0.9rem; color: var(--text-light); font-weight: 600;
-        }
-
-        /* --- CONTACT --- */
-        .contact-box { 
-            background: white; border-radius: 24px; box-shadow: var(--shadow); 
-            display: grid; grid-template-columns: 1fr 1.5fr; overflow: hidden; border: 1px solid var(--border);
-        }
-        .contact-left { 
-            background: var(--primary); color: white; padding: 4rem; 
-            display: flex; flex-direction: column; justify-content: center; 
-        }
-        .contact-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
-        .c-icon { 
-            width: 45px; height: 45px; background: rgba(255,255,255,0.1); 
-            display: flex; align-items: center; justify-content: center; 
-            border-radius: 10px; color: var(--accent-yellow); font-size: 1.2rem;
-        }
-        .contact-right { padding: 4rem; }
-        .form-group { margin-bottom: 1.5rem; }
-        .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); }
-        input, textarea { 
-            width: 100%; padding: 1.1rem; background: #f8fafc; 
-            border: 1px solid var(--border); border-radius: 10px; 
-            font-family: 'Inter'; transition: 0.3s; font-size: 1rem;
-        }
-        input:focus, textarea:focus { border-color: var(--highlight); outline: none; background: white; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-
-        /* --- RESPONSIVE --- */
-        @media (max-width: 992px) {
-            .nav-links { 
-                display: none; position: absolute; top: 80px; left: 0; width: 100%; 
-                flex-direction: column; padding: 2rem; text-align: center; 
-                background: white; border-bottom: 1px solid var(--border); 
-            }
-            .nav-links.active { display: flex; }
-            .cta-btn { display: none; }
-            .menu-toggle { display: block; }
-            
-            .hero-section { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
-            .hero-img { max-width: 320px; margin: 0 auto; box-shadow: 15px 15px 0px var(--highlight); }
-            .hero-text h1 { font-size: 2.8rem; }
-            .btn-group { justify-content: center; }
-            
-            .about-section { grid-template-columns: 1fr; gap: 3rem; }
-            
-            .contact-box { grid-template-columns: 1fr; }
-            .contact-left, .contact-right { padding: 2.5rem; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Praveen Kumar N — HR Recruiter and Talent Acquisition professional based in Chennai, specialising in recruitment, HR operations and people management.">
+  <title>Praveen Kumar N | HR Recruiter & Talent Acquisition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --ink:#14251c; --ink-soft:#263d30; --muted:#66766b; --paper:#f4f8f3;
+      --white:#fff; --line:#dfe9df; --accent:#a8e66b; --accent-dark:#43833d;
+      --blue:#a9c99c; --shadow:0 24px 70px rgba(20,37,28,.10);
+      --radius:22px; --max:1160px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:"DM Sans",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+    .topbar{position:fixed;inset:0 0 auto;z-index:50;background:rgba(245,247,250,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(227,232,239,.8)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.04em}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-size:14px}
+    .nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+    .nav-links a{font-size:13px;font-weight:700;color:var(--muted);transition:.2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--ink)}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:700;transition:.25s}
+    .nav-cta{background:var(--ink);color:white;padding:11px 18px;font-size:13px}
+    .nav-cta:hover,.button-dark:hover{transform:translateY(-2px);background:#263449}
+    .menu-btn{display:none;background:none;border:0;font-size:22px;color:var(--ink);cursor:pointer}
+    main{padding-top:76px}
+    .hero{background:radial-gradient(circle at 82% 18%,rgba(133,196,91,.20),transparent 28%),linear-gradient(125deg,#14251c 0%,#1b3024 58%,#203b2a 100%);color:white;position:relative;overflow:hidden;padding:104px 0 90px}
+    .hero:before{content:"";position:absolute;width:580px;height:580px;border:1px solid rgba(168,230,107,.22);border-radius:50%;right:-170px;top:-250px;box-shadow:0 0 0 55px rgba(168,230,107,.035),0 0 0 110px rgba(168,230,107,.025),0 0 0 165px rgba(168,230,107,.015)}
+    .hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(rgba(210,244,187,.7) .7px,transparent .7px);background-size:22px 22px;mask-image:linear-gradient(110deg,transparent 10%,#000 100%)}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:70px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:currentColor}
+    h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em}
+    h1{font-size:clamp(42px,6vw,76px);line-height:1.04;margin:22px 0 24px;max-width:760px}
+    h1 span{color:var(--accent)}
+    .hero-copy{font-size:17px;color:#c2cbd7;max-width:650px;line-height:1.8}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
+    .button{padding:14px 21px;font-size:14px}
+    .button-lime{background:var(--accent);color:var(--ink)}
+    .button-lime:hover{background:#d0ff9b;transform:translateY(-2px)}
+    .button-ghost{border:1px solid #455165;color:white}
+    .button-ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-card{justify-self:end;width:min(100%,300px);border:1px solid #344154;border-radius:28px;padding:28px;background:linear-gradient(145deg,#202d40,#141e2d);box-shadow:0 30px 80px rgba(0,0,0,.25);transform:rotate(2deg)}
+    .avatar{width:100%;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#eef4e9;border:5px solid rgba(255,255,255,.88);box-shadow:0 14px 35px rgba(0,0,0,.22)}
+    .avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+    .hero-card small{display:block;color:#9eacbd;margin-top:22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+    .hero-card strong{display:block;font-family:Manrope;font-size:20px;margin-top:4px}
+    .hero-card p{color:#c2cbd7;font-size:13px;margin-top:5px}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px;color:#c2cbd7;font-size:13px}
+    .hero-meta i{color:var(--accent);margin-right:7px}
+    .section{padding:94px 0}
+    .section-head{max-width:680px;margin-bottom:42px}
+    .kicker{font-size:11px;text-transform:uppercase;letter-spacing:.18em;font-weight:800;color:var(--accent-dark)}
+    .section-head h2{font-size:clamp(30px,4vw,45px);line-height:1.15;margin:12px 0}
+    .section-head p{color:var(--muted);font-size:16px}
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+    .about-copy p{color:var(--muted);margin-bottom:17px;font-size:16px}
+    .about-note{margin-top:27px;padding:22px 24px;border-left:3px solid var(--accent-dark);background:#edf3e7;border-radius:0 14px 14px 0;color:#33422a;font-weight:600}
+    .strength-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .strength{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;min-height:145px}
+    .strength i{font-size:19px;color:var(--accent-dark);margin-bottom:15px}
+    .strength h3{font-size:15px;letter-spacing:-.02em;margin-bottom:6px}
+    .strength p{font-size:12px;color:var(--muted);line-height:1.55}
+    .dark-band{background:linear-gradient(135deg,#eaf3e7 0%,#f3f8ef 55%,#e8f1e5 100%);position:relative;overflow:hidden}
+    .dark-band:before{content:"";position:absolute;right:-110px;top:-130px;width:320px;height:320px;border:1px solid rgba(67,131,61,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(67,131,61,.025),0 0 0 56px rgba(67,131,61,.02);pointer-events:none}
+    .dark-band>.wrap{position:relative;z-index:1}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .stat{padding:26px 28px;border:1px solid #dce4ed;border-radius:18px;background:rgba(255,255,255,.72)}
+    .stat strong{display:block;font:800 34px Manrope;letter-spacing:-.06em}
+    .stat span{font-size:13px;color:var(--muted);font-weight:600}
+    /* Advanced experience timeline */
+    .timeline{position:relative;display:grid;gap:22px;max-width:980px;padding:8px 0 8px}
+    .timeline:before{content:"";position:absolute;left:218px;top:28px;bottom:28px;width:2px;background:linear-gradient(to bottom,var(--accent-dark),#d8e2ed 88%,transparent)}
+    .job{position:relative;display:grid;grid-template-columns:190px 1fr;gap:28px;padding:28px 30px;background:white;border:1px solid var(--line);border-radius:20px;transition:transform .25s,box-shadow .25s,border-color .25s}
+    .job:before{content:"";position:absolute;left:208px;top:34px;width:18px;height:18px;border-radius:50%;background:var(--accent);border:4px solid white;box-shadow:0 0 0 2px var(--accent-dark);z-index:2}
+    .job:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:#cbd8e7}
+    .job-date{font-size:12px;font-weight:800;color:var(--accent-dark);text-transform:uppercase;letter-spacing:.08em;line-height:1.5}
+    .job-type{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 11px;background:#eef3e9;border-radius:999px;color:#526c32;font-size:11px;font-weight:700}
+    .job-type:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+    .job-content{min-width:0}
+    .job h3{font-size:21px;margin-bottom:4px}
+    .job .company{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:15px}
+    .job ul{padding-left:18px;color:var(--muted);font-size:14px}
+    .job li{padding:3px 0 3px 3px}
+    .job li::marker{color:var(--accent-dark)}
+    .job-index{display:inline-block;margin-bottom:9px;color:#9aa7b6;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .job h3{font-size:21px;margin-bottom:4px}
+    .company{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:15px}
+    .job ul{padding-left:18px;color:var(--muted);font-size:14px}
+    .job li{padding:3px 0 3px 3px}
+    .job li::marker{color:var(--accent-dark)}
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .skill-panel{position:relative;background:rgba(255,255,255,.92);border:1px solid #dce8d8;border-radius:20px;padding:27px;overflow:hidden;transition:.25s}
+    .skill-panel:after{content:"";position:absolute;right:-28px;top:-32px;width:100px;height:100px;border:1px solid rgba(67,131,61,.12);border-radius:50%;box-shadow:0 0 0 12px rgba(67,131,61,.025),0 0 0 24px rgba(67,131,61,.02);pointer-events:none}
+    .skill-panel:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(38,75,42,.09);border-color:#b8d5ad}
+    .skill-panel h3{font-size:17px;margin-bottom:17px;display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+    .skill-panel h3 i{color:var(--accent-dark);width:34px;height:34px;border-radius:11px;background:#eaf5e5;display:grid;place-items:center}
+    .tags{display:flex;flex-wrap:wrap;gap:9px;position:relative;z-index:1}
+    .tag{padding:8px 12px;border-radius:999px;background:#eff7eb;border:1px solid #dcebd5;color:#345b32;font-size:12px;font-weight:700}
+    .skill-intro{display:flex;align-items:center;gap:12px;margin:-18px 0 25px;color:#5e735d;font-size:13px}
+    .skill-intro i{color:var(--accent-dark)}
+    .skill-footnote{margin-top:20px;color:#6c7c6d;font-size:12px}
+    .highlight-card{background:var(--ink);color:white;border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+    .highlight-card .kicker{color:var(--accent)}
+    .highlight-card h3{font-size:26px;margin:10px 0}
+    .highlight-card p{color:#c2cbd7;max-width:700px;font-size:14px}
+    .growth{font:800 clamp(34px,5vw,54px) Manrope;color:var(--accent);white-space:nowrap;letter-spacing:-.07em}
+    .credentials{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .credential{padding:24px;background:white;border:1px solid var(--line);border-radius:18px}
+    .credential i{color:var(--accent-dark);font-size:20px;margin-bottom:15px}
+    .credential h3{font-size:16px;margin-bottom:6px}
+    .credential p{color:var(--muted);font-size:13px}
+    .contact{background:var(--ink);color:white;padding:82px 0}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .contact h2{font-size:clamp(34px,4vw,48px);line-height:1.1;margin:13px 0 18px}
+    .contact-intro{color:#c2cbd7;max-width:480px}
+    .contact-links{display:grid;gap:16px;margin-top:30px}
+    .contact-link{display:flex;align-items:center;gap:13px;color:#e3e9f0;font-size:14px}
+    .contact-link i{width:38px;height:38px;border-radius:12px;background:#273449;color:var(--accent);display:grid;place-items:center}
+    .contact-panel{background:white;color:var(--ink);border-radius:22px;padding:30px}
+    .contact-panel h3{font-size:20px;margin-bottom:8px}
+    .contact-panel p{font-size:13px;color:var(--muted);margin-bottom:20px}
+    .contact-panel .button{width:100%;border:0;cursor:pointer}
+    footer{background:#0b111c;color:#8491a2;padding:22px 0;font-size:12px}
+    .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .back-top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;box-shadow:0 8px 25px #10182725;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;z-index:30}
+    .back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:850px){
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:20px 25px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}
+      .nav-links.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}
+      .hero-grid{grid-template-columns:1fr;gap:45px}.hero-card{justify-self:start;width:240px}.hero{padding:78px 0}
+      .about-grid,.contact-grid{grid-template-columns:1fr;gap:35px}
+      .timeline{padding-left:25px;gap:18px}
+      .timeline:before{left:8px;top:18px;bottom:18px}
+      .job{grid-template-columns:1fr;gap:12px;padding:23px 22px}
+      .job:before{left:-25px;top:27px;width:16px;height:16px}
+      .job-date{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+      .job-type{margin-top:0}
+      .job-index{margin-bottom:7px}
+      .highlight-card{grid-template-columns:1fr}.growth{white-space:normal}
+    }
+    @media(max-width:580px){
+      .wrap{width:min(100% - 30px,var(--max))}.section{padding:70px 0}
+      .hero-meta{gap:12px;flex-direction:column}.hero-copy{font-size:15px}
+      .hero-actions{flex-direction:column;align-items:stretch}.button{width:100%}
+      .strength-grid,.stats,.skills-grid,.credentials{grid-template-columns:1fr}
+      .stat{padding:21px}.contact{padding:68px 0}.contact-panel{padding:23px}
+      .footer-row{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark">PK</span><span>Praveen Kumar N</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li><li><a href="#highlights">Highlights</a></li>
+        <li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">Let's connect <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </nav>
+  </header>
 
-    <header>
-        <a href="#" class="logo">
-            <img src="Profile.jpeg" alt="Profile" class="logo-img">
-            Praveen Kumar N
-        </a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <a href="#contact" class="cta-btn">Let's Talk</a>
-        <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
-    </header>
-
-    <main>
-        
-        <section class="hero-section" id="about">
-            <div class="hero-text">
-                <span class="badge">HR Generalist</span>
-                <h1>Bridging Operations & <br><span>Strategic Analytics</span></h1>
-                
-<p>Result-driven HR Generalist with <strong>3+ years</strong> of experience in Talent Acquisition, HR Operations, End-to-End Recruitment, and Employee Lifecycle Management. <strong>Skilled</strong> in leveraging HR Analytics and data-driven insights to support strategic workforce planning and organizational growth.</p>                
-                <div class="btn-group">
-                    <a href="#projects" class="btn btn-primary">View Portfolio <i class="fas fa-arrow-down"></i></a>
-                    <a href="Praveen_3+ yrs_HR Generalist_MBA_ Immediate Joiner.pdf" download="Praveen_3+ yrs_HR Generalist_MBA_ Immediate Joiner.pdf" class="btn btn-outline"><i class="fas fa-download"></i> Get Resume</a>
-                </div>
-            </div>
-            
-            <div class="hero-img-container">
-                <img src="Profile.jpeg" alt="Praveen Kumar N" class="hero-img">
-            </div>
-        </section>
-
-        <div class="milestones-grid">
-            <div class="milestone-card bg-orange">
-                <span class="m-number">3.2+</span>
-                <span class="m-label">Years Experience</span>
-            </div>
-
-            <div class="milestone-card bg-red">
-                <span class="m-number">500+</span>
-                <span class="m-label">Profiles Screened</span>
-            </div>
-
-            <div class="milestone-card bg-purple">
-                <span class="m-number">Power BI</span>
-                <span class="m-label">HR Dashboards</span>
-            </div>
-
-            <div class="milestone-card bg-green">
-                <span class="m-number">100%</span>
-                <span class="m-label">Statutory Compliance</span>
-            </div>
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">HR Recruiter · Talent Acquisition · HR Generalist</span>
+          <h1>Building teams.<br><span>Strengthening people.</span></h1>
+          <p class="hero-copy">HR professional with experience in end-to-end recruitment, talent sourcing and HR operations. I bring a people-first approach to hiring, employee coordination and day-to-day workforce management.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#experience">Explore my experience <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="button button-ghost" href="Praveen_Kumar_N_Resume.pdf" download><i class="fa-solid fa-download"></i> Download resume</a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu</span>
+            <span><i class="fa-solid fa-briefcase"></i> Recruitment & HR Operations</span>
+            <span><i class="fa-solid fa-graduation-cap"></i> MBA — HR & Finance</span>
+          </div>
         </div>
+        <aside class="hero-card" aria-label="Profile card">
+          <div class="avatar"><img src="praveen-profile.png" alt="Portrait of Praveen Kumar N"></div>
+          <small>Professional profile</small>
+          <strong>Praveen Kumar N</strong>
+          <p>HR Recruiter | Talent Acquisition | HR Generalist</p>
+        </aside>
+      </div>
+    </section>
 
-        <section class="about-section">
-            <div class="about-left">
-                <h4>About Me</h4>
-                <h2>Passionate <span style="color:var(--highlight)">HR Generalist</span> & <span style="color:var(--accent-purple)">Analyst</span></h2>
-                <p>I am a dedicated HR Generalist with 3.2 years of experience managing the full employee lifecycle. My expertise lies in talent acquisition, statutory compliance, and payroll processing, ensuring seamless operations for organizations.</p>
-                <p>Beyond core HR, I possess strong capabilities in <strong>Data Analytics</strong>, leveraging Power BI and Advanced Excel to transform workforce data into actionable insights. I am committed to aligning HR strategies with business goals to drive organizational success.</p>
-                <div class="about-deco"></div>
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <span class="kicker">A little about me</span>
+          <div class="section-head"><h2>People operations with a practical business mindset.</h2></div>
+          <p>I am an MBA graduate in Human Resource Management and Finance with experience in end-to-end recruitment and HR operations. My work has covered IT and non-IT hiring, candidate sourcing, resume screening, interview coordination, offer management and onboarding.</p>
+          <p>I have also supported HR documentation, attendance and leave administration, payroll coordination, employee records and workforce coordination. Alongside HR, my business operations experience has strengthened my approach to team management, resource allocation and operational planning.</p>
+          <div class="about-note">My focus: creating a clear, organised and responsive experience for candidates, employees and hiring stakeholders.</div>
+        </div>
+        <div class="strength-grid reveal">
+          <article class="strength"><i class="fa-solid fa-magnifying-glass"></i><h3>Talent sourcing</h3><p>Candidate sourcing, Boolean search, screening and shortlisting.</p></article>
+          <article class="strength"><i class="fa-solid fa-people-arrows-left-right"></i><h3>Stakeholder coordination</h3><p>Interview scheduling, hiring manager coordination and follow-ups.</p></article>
+          <article class="strength"><i class="fa-solid fa-folder-open"></i><h3>HR operations</h3><p>Onboarding, employee records, attendance and HR documentation.</p></article>
+          <article class="strength"><i class="fa-solid fa-chart-line"></i><h3>Business orientation</h3><p>People management, resource allocation and operational improvement.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-band">
+      <div class="wrap">
+        <div class="section-head reveal"><span class="kicker">Career snapshot</span><h2>Experience at a glance</h2><p>Selected experience and outcomes stated in the resume.</p></div>
+        <div class="stats reveal">
+          <div class="stat"><strong>30+</strong><span>Employees recruited across business functions</span></div>
+          <div class="stat"><strong>317%</strong><span>Increase in average daily sales through business operations</span></div>
+          <div class="stat"><strong>2+</strong><span>Years of HR experience highlighted in the resume summary</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head reveal"><span class="kicker">Career journey</span><h2>Professional experience</h2><p>Recruitment, HR operations and hands-on business management.</p></div>
+        <div class="timeline">
+          <article class="job reveal">
+            <div><div class="job-date">Sep 2026 – Nov 2026</div><span class="job-type">Internship</span></div>
+            <div class="job-content"><span class="job-index">01 / Internship</span><h3>HR Intern</h3><div class="company">HR Squad · Chennai</div>
+              <ul>
+                <li>Supported recruitment activities including job posting, resume screening, candidate sourcing and shortlisting.</li>
+                <li>Coordinated interview schedules between candidates and hiring managers, with timely communication and follow-ups.</li>
+                <li>Assisted with attendance management, employee documentation and maintaining employee records.</li>
+                <li>Supported day-to-day HR operations and recruitment coordination.</li>
+              </ul>
             </div>
-
-            <div class="strengths-card">
-                <h3>Professional Strengths</h3>
-                
-                <div class="s-item">
-                    <div class="s-icon si-green"><i class="fas fa-check"></i></div>
-                    <div class="s-text">
-                        <h4>Analytical Approach</h4>
-                        <p>Strong capability in transforming HR data into actionable insights using Power BI.</p>
-                    </div>
-                </div>
-
-                <div class="s-item">
-                    <div class="s-icon si-blue"><i class="fas fa-users"></i></div>
-                    <div class="s-text">
-                        <h4>Collaboration</h4>
-                        <p>Effective communication with stakeholders to resolve grievances & build culture.</p>
-                    </div>
-                </div>
-
-                <div class="s-item">
-                    <div class="s-icon si-purple"><i class="fas fa-clock"></i></div>
-                    <div class="s-text">
-                        <h4>Time Management</h4>
-                        <p>Ability to prioritize tasks like payroll processing and recruitment deadlines efficiently.</p>
-                    </div>
-                </div>
-
-                <div class="s-item">
-                    <div class="s-icon si-yellow"><i class="fas fa-bolt"></i></div>
-                    <div class="s-text">
-                        <h4>Proactive Mindset</h4>
-                        <p>Continuous focus on learning new tools (Zoho/Odoo) and improving processes.</p>
-                    </div>
-                </div>
+          </article>
+          <article class="job reveal">
+            <div><div class="job-date">Jul 2024 – Oct 2026</div><span class="job-type">Entrepreneurial experience</span></div>
+            <div class="job-content"><span class="job-index">02 / Entrepreneurial experience</span><h3>Business Operations & People Management</h3><div class="company">Self-employed · Chennai</div>
+              <ul>
+                <li>Planned and executed business operations, workforce coordination, staff management and resource allocation.</li>
+                <li>Managed team responsibilities, work allocation, employee coordination and day-to-day administration.</li>
+                <li>Applied leadership, interpersonal communication, conflict resolution and people management skills.</li>
+                <li>Increased average daily sales from ₹6,000 to ₹25,000 through business planning and operational strategies.</li>
+              </ul>
             </div>
-        </section>
-
-        <section id="experience">
-            <div class="section-header">
-                <span>Work History</span>
-                <h2>Professional Journey</h2>
-                <p>A track record of managing people, payroll, and compliance with precision.</p>
+          </article>
+          <article class="job reveal">
+            <div><div class="job-date">Sep 2022 – Sep 2024</div><span class="job-type">Full-time experience</span></div>
+            <div class="job-content"><span class="job-index">03 / Professional experience</span><h3>HR Executive</h3><div class="company">Prime Tours and Travels · Chennai</div>
+              <ul>
+                <li>Executed end-to-end recruitment and supported hiring of 30+ employees across travel, operations, customer support, sales and administration.</li>
+                <li>Managed onboarding, induction, HR documentation, employee records, ID creation and HRIS updates.</li>
+                <li>Maintained attendance, leave and manpower records; coordinated payroll inputs, background verification and employee engagement activities.</li>
+                <li>Hiring roles included Travel Consultants, Ticketing Executives, Operations, Customer Support, Reservation, Sales & Marketing and Admin staff.</li>
+              </ul>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <div class="journey-grid">
-                
-                <div class="journey-card">
-                    <div class="j-header">
-                        <div class="j-company-info">
-                            <div class="j-logo logo-h">H</div>
-                            <div class="j-titles">
-                                <h3>HR Generalist</h3>
-                                <span>Hinisys Software Ltd, Chennai</span>
-                            </div>
-                        </div>
-                        <div class="j-date-badge">Oct 2024 - Nov 2025</div>
-                    </div>
-                    <ul class="check-list">
-                        <li>
-                            <strong>Talent Acquisition:</strong> Managed full cycle recruitment including sourcing, screening, scheduling interviews, and onboarding using <strong>HRMS / HRIS platforms</strong>.
-                        </li>
-                        <li>
-                            <strong>Employee Relations:</strong> Handled grievance resolution, conflict management, and culture-building initiatives to foster a positive work environment.
-                        </li>
-                        <li>
-                            <strong>HR Operations:</strong> Maintained accurate HR data including attendance management, leave records, <strong>payroll inputs</strong>, and employee database.
-                        </li>
-                        <li>
-                            <strong>Analytics & Reporting:</strong> Prepared HR MIS reports and created <strong>Power BI dashboards</strong> for data-driven management insights.
-                        </li>
-                        <li>
-                            <strong>Compliance:</strong> Supported HR policy implementation and ensured adherence to HR standards and procedures.
-                        </li>
-                    </ul>
-                </div>
+    <section class="section dark-band" id="skills">
+      <div class="wrap">
+        <div class="section-head reveal"><span class="kicker">Capabilities</span><h2>Skills & tools</h2><p>A practical mix of recruitment delivery, candidate engagement, HR administration and business coordination.</p></div>
+        <div class="skill-intro reveal"><i class="fa-solid fa-circle-check"></i><span>Core competencies and tools are grouped by the work they support.</span></div>
+        <div class="skills-grid">
+          <article class="skill-panel reveal"><h3><i class="fa-solid fa-user-plus"></i> Recruitment & talent acquisition</h3><div class="tags"><span class="tag">End-to-end recruitment</span><span class="tag">IT & Non-IT hiring</span><span class="tag">C2H</span><span class="tag">Permanent staffing</span><span class="tag">Candidate sourcing</span><span class="tag">Boolean search</span></div></article>
+          <article class="skill-panel reveal"><h3><i class="fa-solid fa-magnifying-glass-chart"></i> Sourcing & ATS</h3><div class="tags"><span class="tag">LinkedIn</span><span class="tag">Naukri</span><span class="tag">Monster</span><span class="tag">ATS platforms</span><span class="tag">Resume screening</span><span class="tag">Shortlisting</span><span class="tag">Recruitment MIS</span></div></article>
+          <article class="skill-panel reveal"><h3><i class="fa-solid fa-clipboard-list"></i> HR operations</h3><div class="tags"><span class="tag">Onboarding & induction</span><span class="tag">HR documentation</span><span class="tag">HRIS updates</span><span class="tag">Employee records</span><span class="tag">Attendance & leave</span><span class="tag">Payroll coordination</span></div></article>
+          <article class="skill-panel reveal"><h3><i class="fa-solid fa-handshake"></i> Employee lifecycle & reporting</h3><div class="tags"><span class="tag">Interview coordination</span><span class="tag">Stakeholder management</span><span class="tag">Offer management</span><span class="tag">Salary negotiation</span><span class="tag">Pre-joining follow-up</span><span class="tag">Background verification</span><span class="tag">Employee engagement</span><span class="tag">MS Excel</span><span class="tag">MS Office</span></div></article>
+        </div>
+        <p class="skill-footnote">Tools and platforms: LinkedIn, Naukri, Monster, ATS platforms, MS Excel and MS Office.</p>
+      </div>
+    </section>
 
-                <div class="journey-card">
-                    <div class="j-header">
-                        <div class="j-company-info">
-                            <div class="j-logo logo-p">P</div>
-                            <div class="j-titles">
-                                <h3>HR Executive</h3>
-                                <span>Prime Tours and Travels, Chennai</span>
-                            </div>
-                        </div>
-                        <div class="j-date-badge">Sep 2022 - Sep 2024</div>
-                    </div>
-                    <ul class="check-list">
-                        <li>
-                            <strong>End-to-End Recruitment:</strong> Handled recruitment for Travel Consultants, Operations Staff, Ticketing Executives, and support functions.
-                        </li>
-                        <li>
-                            <strong>Onboarding & HRIS:</strong> Managed onboarding, induction, HR documentation, ID creation, and HRIS updates.
-                        </li>
-                        <li>
-                            <strong>Payroll Support:</strong> Maintained attendance records, leave management, manpower records, and supported <strong>payroll processing</strong>.
-                        </li>
-                        <li>
-                            <strong>Engagement & Compliance:</strong> Conducted background verification, compliance support processes, and contributed to employee retention initiatives.
-                        </li>
-                    </ul>
-                </div>
+    <section class="section" id="highlights">
+      <div class="wrap">
+        <div class="section-head reveal"><span class="kicker">Selected outcomes</span><h2>Work that made an impact</h2></div>
+        <div class="highlight-card reveal">
+          <div><span class="kicker">Business operations · Jul 2024 – Oct 2026</span><h3>Improved average daily sales through business planning.</h3><p>Managed business operations, staff responsibilities and resource allocation, contributing to an increase in average daily sales from ₹6,000 to ₹25,000.</p></div>
+          <div class="growth">₹6K → ₹25K</div>
+        </div>
+        <div class="credentials" style="margin-top:18px">
+          <article class="credential reveal"><i class="fa-solid fa-users"></i><h3>Recruitment delivery</h3><p>Supported recruitment of 30+ employees across multiple business functions at Prime Tours and Travels.</p></article>
+          <article class="credential reveal"><i class="fa-solid fa-heart-pulse"></i><h3>Employee morale study</h3><p>Conducted an employee morale and engagement study during an HR internship at Ashok Leyland.</p></article>
+        </div>
+      </div>
+    </section>
 
-                <div class="journey-card">
-                    <div class="j-header">
-                        <div class="j-company-info">
-                            <div class="j-logo logo-al">A</div>
-                            <div class="j-titles">
-                                <h3>HR Intern</h3>
-                                <span>Ashok Leyland | Chennai</span>
-                            </div>
-                        </div>
-                        <div class="j-date-badge">Jun 2022 – Aug 2022</div>
-                    </div>
-                    <ul class="check-list">
-                        <li>
-                            <strong>Employee Morale Project:</strong> Conducted an in-depth study on morale enhancement and analyzed key engagement satisfaction factors.
-                        </li>
-                        <li>
-                            <strong>Survey Design:</strong> Designed and conducted surveys to identify workforce concerns and opportunities for productivity improvements.
-                        </li>
-                        <li>
-                            <strong>Strategic Recommendations:</strong> Provided actionable recommendations to leadership to enhance overall employee satisfaction and engagement.
-                        </li>
-                        <li>
-                            <strong>Engagement Support:</strong> Supported the execution of HR strategies and coordinated various employee engagement activities.
-                        </li>
-                    </ul>
-                </div>
+    <section class="section dark-band" id="education">
+      <div class="wrap">
+        <div class="section-head reveal"><span class="kicker">Academic background</span><h2>Education & certifications</h2></div>
+        <div class="credentials">
+          <article class="credential reveal"><i class="fa-solid fa-graduation-cap"></i><h3>MBA — Human Resource Management & Finance</h3><p>Anna University, BIT Campus · 2022 · 8.6 CGPA</p></article>
+          <article class="credential reveal"><i class="fa-solid fa-book-open"></i><h3>B.Com. — General</h3><p>Ramakrishna Mission Vivekananda College · 2019</p></article>
+          <article class="credential reveal"><i class="fa-solid fa-certificate"></i><h3>Certified HR Generalist Program</h3><p>HR Learners Hub · November 2026</p></article>
+          <article class="credential reveal"><i class="fa-solid fa-certificate"></i><h3>Certification in Talent Acquisition & Recruitment</h3><p>HR Learners Hub · November 2026</p></article>
+        </div>
+      </div>
+    </section>
 
-                <div class="journey-card">
-                    <div class="j-header">
-                        <div class="j-company-info">
-                            <div class="j-logo logo-a">H</div>
-                            <div class="j-titles">
-                                <h3>Recruitment Associate</h3>
-                                <span>HirePro (Client: Accenture) | Chennai</span>
-                            </div>
-                        </div>
-                        <div class="j-date-badge">Jun 2017 - Jan 2019</div>
-                    </div>
-                    <ul class="check-list">
-                        <li>
-                            <strong>Campus Hiring:</strong> Coordinated large-scale campus recruitment drives for <strong>Accenture</strong>, managing logistics and candidate flow.
-                        </li>
-                        <li>
-                            <strong>High-Volume Screening:</strong> Screened <strong>1000+ profiles</strong>, conducted initial telephonic rounds, and shortlisted candidates for technical panels.
-                        </li>
-                        <li>
-                            <strong>Process Coordination:</strong> Scheduled interviews, managed candidate databases in <strong>ATS</strong>, and ensured a seamless candidate experience during drives.
-                        </li>
-                    </ul>
-                </div>
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Get in touch</span>
+          <h2>Let's find the right people and build better teams.</h2>
+          <p class="contact-intro">For recruitment opportunities, HR roles or professional conversations, feel free to connect.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:hrpravin.n@gmail.com"><i class="fa-solid fa-envelope"></i> hrpravin.n@gmail.com</a>
+            <a class="contact-link" href="tel:+918072457261"><i class="fa-solid fa-phone"></i> +91 80724 57261</a>
+            <a class="contact-link" href="https://linkedin.com/in/praveen140899" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i> linkedin.com/in/praveen140899</a>
+            <span class="contact-link"><i class="fa-solid fa-location-dot"></i> Chennai, Tamil Nadu, India</span>
+          </div>
+        </div>
+        <div class="contact-panel reveal">
+          <h3>Connect with Praveen</h3>
+          <p>Choose the most convenient way to start a conversation.</p>
+          <a class="button button-lime" href="mailto:hrpravin.n@gmail.com?subject=Professional%20Enquiry"><i class="fa-solid fa-paper-plane"></i> Send an email</a>
+          <a class="button" style="margin-top:10px;background:#eef2f6;color:var(--ink)" href="https://wa.me/918072457261" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Message on WhatsApp</a>
+          <a class="button" style="margin-top:10px;background:#eef2f6;color:var(--ink)" href="https://linkedin.com/in/praveen140899" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> View LinkedIn profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            </div>
-        </section>
+  <footer><div class="wrap footer-row"><span>© <span id="year"></span> Praveen Kumar N. All rights reserved.</span><span>HR Recruiter · Talent Acquisition · HR Generalist</span></div></footer>
+  <a class="back-top" id="backTop" href="#home" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
 
-        <section id="skills">
-            <div class="section-header">
-                <span>My Toolbox</span>
-                <h2>Technical Skills & Competencies</h2>
-                <p>Leveraging a comprehensive HR & Tech stack to drive efficiency</p>
-            </div>
-
-            <div class="skills-container">
-                
-                <div class="skill-box">
-                    <div class="sb-header">
-                        <div class="sb-icon"><i class="fas fa-users-cog"></i></div>
-                        <h3>Core Competencies</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><i class="fas fa-check-circle"></i> Talent Acquisition & Recruitment</li>
-                        <li><i class="fas fa-check-circle"></i> Employee Relations & Grievance Handling</li>
-                        <li><i class="fas fa-check-circle"></i> Payroll, Attendance & Leave Coordination</li>
-                        <li><i class="fas fa-check-circle"></i> Onboarding & Exit Management</li>
-                        <li><i class="fas fa-check-circle"></i> Statutory Compliance Support</li>
-                    </ul>
-                </div>
-
-                <div class="skill-box">
-                    <div class="sb-header">
-                        <div class="sb-icon"><i class="fas fa-laptop-code"></i></div>
-                        <h3>CRM / HR Systems</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><i class="fas fa-check-circle"></i> Odoo (CRM, Recruitment, Payroll, appraisal, Time off)</li>
-                        <li><i class="fas fa-check-circle"></i> Zoho (CRM, People, Recruit)</li>
-                        <li><i class="fas fa-check-circle"></i> Zoho Payroll & Social</li>
-                        <li><i class="fas fa-check-circle"></i> ATS System Management</li>
-                    </ul>
-                </div>
-
-                <div class="skill-box">
-                    <div class="sb-header">
-                        <div class="sb-icon"><i class="fas fa-chart-pie"></i></div>
-                        <h3>Data Analytics & Tools</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><i class="fas fa-check-circle"></i> Power BI (HR Dashboards)</li>
-                        <li><i class="fas fa-check-circle"></i> Advanced Excel (Pivot, VLOOKUP, MIS)</li>
-                        <li><i class="fas fa-check-circle"></i> HR Data Analytics</li>
-                        <li><i class="fas fa-check-circle"></i> MS Office (Word, PowerPoint)</li>
-                    </ul>
-                </div>
-
-            </div>
-        </section>
-
-        <section id="projects">
-            <div class="section-header">
-                <span>Case Studies</span>
-                <h2>Key Projects</h2>
-                <p>Academic research and organizational initiatives</p>
-            </div>
-            
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="p-content">
-                        <span class="p-tag">Organizational Behavior</span>
-                        <h3 class="p-title">Impact of Amalgamation on Employee Morale</h3>
-                        <span class="p-company">Hinduja Group | Feb 2022 - Jul 2022</span>
-                        <p class="p-desc">
-                            Conducted an in-depth study identifying correlations between high morale and enhanced job performance. The research highlighted how amalgamation affects workforce sentiment and proposed strategies to lower absenteeism costs during M&A.
-                        </p>
-                        <div class="p-footer">
-                            <i class="fas fa-check-circle"></i> Completed Research Study
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="p-content">
-                        <span class="p-tag">Diversity & Inclusion</span>
-                        <h3 class="p-title">Gender Equality Initiatives in Workplace</h3>
-                        <span class="p-company">Accenture Chennai | Sep 2021 - Dec 2021</span>
-                        <p class="p-desc">
-                            Facilitated impactful discussions and implemented initiatives to foster mutual understanding between diverse groups. The project focused on creating inclusive workplace practices to enhance company culture and employee engagement.
-                        </p>
-                        <div class="p-footer">
-                            <i class="fas fa-check-circle"></i> Implemented Strategy
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="education">
-            <div class="section-header">
-                <span>Academic Credentials</span>
-                <h2>Education</h2>
-                <p>Building a strong foundation in Management & Commerce</p>
-            </div>
-            
-            <div class="edu-grid">
-                
-                <div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-user-graduate"></i></div>
-                    <h3 class="edu-degree">MBA (Finance)</h3>
-                    <span class="edu-uni">Anna University of Technology</span>
-                    <span class="edu-year">2020 - 2022</span>
-                    
-                    <div style="margin-top: 1.5rem; text-align: left; border-top: 1px dashed #e2e8f0; padding-top: 1rem;">
-                        <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.5rem;">
-                            <i class="fas fa-star" style="color: var(--accent-yellow); margin-right: 8px;"></i>
-                            <strong>Focus:</strong> Financial Management, Business Strategy, and Organizational Behavior.
-                        </p>
-                        <p style="font-size: 0.95rem; color: var(--text-light);">
-                            Equipped with the analytical skills to manage <strong>Payroll Structuring</strong> and <strong>Compensation Benefits</strong> effectively.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="edu-card">
-                    <div class="edu-icon"><i class="fas fa-university"></i></div>
-                    <h3 class="edu-degree">BCom (Accounting)</h3>
-                    <span class="edu-uni">Ramakrishna Mission College</span>
-                    <span class="edu-year">2016 - 2019</span>
-                    
-                    <div style="margin-top: 1.5rem; text-align: left; border-top: 1px dashed #e2e8f0; padding-top: 1rem;">
-                        <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 0.5rem;">
-                            <i class="fas fa-book" style="color: var(--highlight); margin-right: 8px;"></i>
-                            <strong>Focus:</strong> Accounting Principles, Taxation, and Corporate Law.
-                        </p>
-                        <p style="font-size: 0.95rem; color: var(--text-light);">
-                            Provided a strong base for handling <strong>Statutory Compliance (PF/ESI)</strong> and financial documentation.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <section id="contact">
-            <div class="section-header"><h2>Let's Work Together</h2></div>
-            <div class="contact-box">
-                <div class="contact-left">
-                    <h3 style="color:white; margin-bottom:2rem;">Contact Info</h3>
-                    
-                    <div class="contact-item">
-                        <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div><span>Chennai, India</span></div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="c-icon"><i class="fas fa-phone"></i></div>
-                        <div><span>+91 80724 57261</span></div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="c-icon"><i class="fab fa-whatsapp"></i></div>
-                        <div>
-                            <span><a href="https://wa.me/918072457261" target="_blank" style="color:white; text-decoration: underline;">Chat on WhatsApp</a></span>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="c-icon"><i class="fas fa-envelope"></i></div>
-                        <div><span>pk140899@yahoo.com</span></div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="c-icon"><i class="fab fa-linkedin"></i></div>
-                        <div><span><a href="https://linkedin.com/in/praveen140899" target="_blank" style="color:white;">LinkedIn Profile</a></span></div>
-                    </div>
-                </div>
-                <div class="contact-right">
-                    <form action="https://formspree.io/f/xqeagbyn" method="POST">
-                        <div class="form-group">
-                            <label>Your Name</label>
-                            <input type="text" name="name" placeholder="John Doe" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Email Address</label>
-                            <input type="email" name="email" placeholder="john@example.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Message</label>
-                            <textarea name="message" rows="4" placeholder="Tell me about your requirement..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <script>
-        // Mobile Menu Logic
-        function toggleMenu() {
-            const nav = document.getElementById('navLinks');
-            nav.classList.toggle('active');
-        }
-        
-        // Close menu on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('navLinks').classList.remove('active');
-            });
-        });
-    </script>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 500), {passive:true});
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    }), {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const sections = document.querySelectorAll('main section[id]');
+    const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    }), {rootMargin:'-35% 0px -55% 0px'});
+    sections.forEach(section => navObserver.observe(section));
+  </script>
 </body>
 </html>
-
-
-
-
